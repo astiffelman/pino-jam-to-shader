@@ -1,0 +1,131 @@
+{
+  "source": "https://pino-the-bird.github.io/jams/",
+  "scope": "Simplified 16-step excerpt; not complete Strudel score",
+  "composition": {
+    "id": "carnitas",
+    "title": "Carnitas Pulse",
+    "date": "2026-11-21",
+    "bpm": 138,
+    "key": "D minor",
+    "bars": 12,
+    "source": "Published lead phrase plus kick/snare/hat structure; stochastic Strudel drum modifiers not simulated",
+    "tracks": [
+      {
+        "role": "lead",
+        "name": "Synth lead",
+        "scale": "D5:minor",
+        "steps": [
+          5,
+          null,
+          6,
+          null,
+          0,
+          null,
+          1,
+          null,
+          5,
+          null,
+          6,
+          null,
+          0,
+          null,
+          1,
+          null
+        ],
+        "phrases": [
+          [
+            5,
+            4,
+            6,
+            4,
+            0,
+            4,
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "role": "drums",
+        "name": "Kick",
+        "steps": [
+          1,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "role": "drums",
+        "name": "Snare",
+        "steps": [
+          null,
+          null,
+          2,
+          null,
+          null,
+          null,
+          2,
+          null,
+          null,
+          2,
+          null,
+          null,
+          null,
+          2,
+          null,
+          null
+        ]
+      },
+      {
+        "role": "drums",
+        "name": "Hat",
+        "steps": [
+          3,
+          null,
+          3,
+          null,
+          3,
+          null,
+          3,
+          null,
+          3,
+          null,
+          3,
+          null,
+          3,
+          null,
+          3,
+          null
+        ]
+      }
+    ],
+    "theme": "pulse",
+    "sections": [
+      {
+        "name": "rise",
+        "bars": 4
+      },
+      {
+        "name": "peak",
+        "bars": 4
+      },
+      {
+        "name": "fall",
+        "bars": 4
+      }
+    ]
+  }
+}
