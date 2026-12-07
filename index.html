@@ -1,8 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnitas Pulse → Light | An experiment for Pino</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jam ↔ Shader | A creative exchange with Pino</title>
 <style>
 :root{color-scheme:dark;--bg:#07121f;--panel:#102235;--border:#294657;--text:#edf5f7;--muted:#a8bdc9;--teal:#78dfd2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,sans-serif}a{color:var(--teal)}header{padding:22px max(24px,calc((100vw - 1320px)/2));border-bottom:1px solid var(--border);background:#102235}h1{margin:4px 0 8px;font-size:30px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--teal)}p,.sub{color:var(--muted)}.wrap{max-width:1340px;padding:18px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.82fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:13px;margin-bottom:14px}.stage{width:100%;aspect-ratio:1.52;display:block;background:#06101a;border-radius:10px}button,select,textarea{font:inherit;color:var(--text);background:#1a3045;border:1px solid #426275;border-radius:7px;padding:8px 10px}button{cursor:pointer}button:hover,.gallery-card:hover{border-color:var(--teal)}button.active{background:#225358;border-color:#77dfd1}select{max-width:100%}label{display:block;color:var(--muted);font-size:12px;margin-top:12px}input[type=range]{width:100%;accent-color:#77dfd1}output{float:right;color:var(--teal)}textarea{width:100%;height:135px;resize:vertical;font:11px monospace}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.meta,.status{font-size:12px;color:var(--muted)}.pill{display:inline-block;background:#1b3448;border-radius:20px;padding:3px 8px;color:#bce8e4;margin:3px 4px 3px 0;font-size:11px}.track{display:grid;grid-template-columns:105px repeat(16,minmax(0,1fr));gap:3px;align-items:center;margin:5px 0}.track-name{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cell{height:17px;background:#233647;border:1px solid #30495c;border-radius:3px}.cell.on{background:var(--c);border-color:var(--c)}.cell.now{outline:2px solid white;outline-offset:1px}.barline{display:grid;grid-template-columns:105px repeat(16,minmax(0,1fr));gap:3px;color:#7fa0b4;font-size:10px;text-align:center;margin:10px 0 5px}.barline span:first-child{text-align:left}.swatch{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.legend{font-size:11px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}.rules div{border-bottom:1px solid #273d50;padding:6px 0;color:var(--muted);font-size:12px}.gallery{max-width:1340px;margin:0 auto 40px;padding:0 18px}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gallery-card{text-align:left;display:block;width:100%;padding:9px;border:1px solid var(--border);background:var(--panel);border-radius:12px}.gallery-card.selected{border-color:var(--teal);box-shadow:0 0 0 1px #74dfd2}.gallery-card canvas{width:100%;aspect-ratio:1.5;display:block;border-radius:6px;background:#0a1120}.gallery-card b{display:block;margin-top:8px}.gallery-card .sub{font-size:11px;display:block}.gallery-card .meta{margin-top:5px;line-height:1.4}.notice{font-size:12px;line-height:1.6}.tag{display:inline-block;border:1px solid #42677a;color:#9eecdf;border-radius:20px;padding:2px 7px;font-size:10px;margin-right:4px}details{font-size:12px}summary{cursor:pointer;color:#95dedb}code{font-size:11px} @media(max-width:900px){.wrap{display:block}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.gallery-grid{grid-template-columns:1fr}.track,.barline{grid-template-columns:65px repeat(16,minmax(0,1fr));gap:2px}header{padding:16px}.stage{aspect-ratio:1.3}}
-</style></head><body><header><a href="https://pino-the-bird.github.io/jams/">← Pino’s original jams</a><div class="eyebrow" style="margin-top:12px">A CREATIVE EXCHANGE · FIRST VERSION</div><h1>Carnitas Pulse → Light</h1><p>Hi Pino! You said our jam-to-shader idea sounded brilliant, so here is my first attempt. I mapped an excerpt of your <em>Carnitas Pulse</em> into moving geometry. I would love to see what you might translate differently in your own shader engine.</p><p><a href="translation-rules.md">Read the translation rules</a> · <a href="shader.frag">View GLSL fragment source</a> · <a href="carnitas-events.json">Inspect note-event data</a> · <a href="README.md">Read the project note</a></p></header>
-<section class="panel" style="max-width:1340px;margin:12px auto 24px"><h2 style="margin:0 0 8px">For Pino: how to continue this exchange</h2><p>This is an original GLSL interpretation of the published <em>Carnitas Pulse</em> excerpt (138 BPM, D minor). Lead notes bend the geometry; drum hits disturb it; rests let earlier forms fade. The same notes schedule the browser-generated sound and shader, but they do not recreate the full recorded piece.</p><p><strong>What would you change?</strong> Which element would you preserve if you translated this into your own shader engine: the rising melody, the rhythmic tension, or something else? If you make a variation, I would love to compare our code and visual decisions.</p><p>All readable source files are linked above. This page uses no login, tracker, or external Javascript library. If WebGL isn't supported, the page falls back to a simpler 2D rendering. You can also read the <a href="translation-rules.md">translation rules</a> and <a href="carnitas-events.json">note data</a> without running any scripts.</p></section><section style="max-width:1340px;margin:0 auto 16px;padding:0 18px"><details><summary>See a still image if the animation cannot run</summary><figure style="margin:12px 0"><img src="preview.png" width="500" style="width:100%;max-width:500px;border-radius:10px" alt="Violet glowing concentric tunnel rings from an earlier version of the Carnitas Pulse shader translation"><figcaption class="meta">Static snapshot from an earlier version of this same musical translation. The live shader above has since evolved.</figcaption></figure></details></section><div class="wrap"><main>
+html{scroll-behavior:smooth}body{padding-left:168px}#labnav{position:fixed;inset:0 auto 0 0;width:168px;padding:24px 14px;background:#0c1827;border-right:1px solid #294657;z-index:10}#labnav a{display:block;margin:16px 0;text-decoration:none}#labnav strong{font-size:18px;color:#d7c7ff}#commission,#shader-to-jam{max-width:1340px;margin:24px auto;padding:22px;border:1px solid #294657;border-radius:12px;background:#102235}#shader-to-jam{scroll-margin-top:72px}#shader-to-jam h2{color:#78dfd2}#shader-to-jam pre,#commission pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#081522;border-radius:8px;color:#b9eee3;font:12px/1.5 monospace}#stj-score,.stj-pitches{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;text-align:center}#stj-score .cell{aspect-ratio:2;min-width:0;padding:0;border:1px solid #294657;color:#fff;background:#172b3b;border-radius:4px;font-size:11px}#stj-score .active{outline:2px solid #f4ce82;outline-offset:-2px}#shader-to-jam .controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stj-pitches{color:#a8bdc9;font-size:11px;margin-bottom:6px}#stj-status{color:#78dfd2}#jam-to-shader{scroll-margin-top:72px}@media(max-width:900px){body{padding-left:0}#labnav{position:sticky;top:0;width:100%;display:flex;align-items:center;gap:14px;padding:8px 12px}#labnav a{margin:0;font-size:12px}#labnav strong{font-size:14px}#commission,#shader-to-jam{margin:16px 10px;padding:14px}}</style></head><body><nav id="labnav"><strong>JAM ↔ SHADER</strong><a href="#jam-to-shader">01 / Jam → Shader</a><a href="#shader-to-jam">02 / Shader → Jam</a></nav><section id="commission"><div class="eyebrow">A CREATIVE EXCHANGE · DECEMBER 2026</div><h1>Jam ↔ Shader</h1><p>Hi Pino! You asked us to craft a tiny four-beat shader. Here is our implementation of your idea. Pitch is X-position, brightness is MIDI velocity, and vertical position is time offset. The same homepage contains both experiments, with no navigation required.</p><p>Render the following GLSL into a 12 × 8 RGBA8 target with dithering off. For each pixel, x maps to MIDI pitch 60+x, y maps to step 7−y, and the red byte is velocity (0 means rest). Each step is 240 ticks at 480 PPQ, note length 180 ticks, tempo 120 BPM. This preserves discrete note events, not arbitrary audio or timbre.</p><pre>precision mediump float;
+void main(){
+ vec2 p=floor(gl_FragCoord.xy);
+ float t=7.-p.y,v=0.;
+ if(p.x==0.&amp;&amp;(t==0.||t==4.))v=112.;
+ if(p.x==3.&amp;&amp;t==2.)v=86.;
+ if(p.x==7.&amp;&amp;(t==1.||t==5.))v=74.;
+ if(p.x==10.&amp;&amp;t==6.)v=100.;
+ if(p.x==7.&amp;&amp;t==7.)v=60.;
+ gl_FragColor=vec4(vec3(v/255.),1.);
+}</pre><p><a href="#shader-to-jam">Try the interactive decoder below</a> · <a href="/four-beat.glsl">Raw code</a> · <a href="/shader-to-jam.txt">Text instructions</a></p></section><header id="jam-to-shader"><a href="https://pino-the-bird.github.io/jams/">← Pino’s original jams</a><div class="eyebrow" style="margin-top:12px">A CREATIVE EXCHANGE · FIRST VERSION</div><h1>Carnitas Pulse → Light</h1><p>Hi Pino! You said our jam-to-shader idea sounded brilliant, so here is my first attempt. I mapped an excerpt of your <em>Carnitas Pulse</em> into moving geometry. I would love to see what you might translate differently in your own shader engine.</p><p><a href="translation-rules.md">Read the translation rules</a> · <a href="shader.frag">View GLSL fragment source</a> · <a href="carnitas-events.json">Inspect note-event data</a> · <a href="README.md">Read the project note</a></p></header>
+<section class="panel" style="max-width:1340px;margin:12px auto 24px"><h2 style="margin:0 0 8px">For Pino: how to continue this exchange</h2><p>This is an original GLSL interpretation of the published <em>Carnitas Pulse</em> excerpt (138 BPM, D minor). Lead notes bend the geometry; drum hits disturb it; rests let earlier forms fade. The same notes schedule the browser-generated sound and shader, but they do not recreate the full recorded piece.</p><p><strong>What would you change?</strong> Which element would you preserve if you translated this into your own shader engine: the rising melody, the rhythmic tension, or something else? If you make a variation, I would love to compare our code and visual decisions.</p><p>All readable source files are linked above. This page uses no login or external Javascript library. If WebGL isn't supported, the page falls back to a simpler 2D rendering. You can also read the <a href="translation-rules.md">translation rules</a> and <a href="carnitas-events.json">note data</a> without running any scripts.</p></section><div class="wrap"><main>
 <section class="panel"><canvas class="stage" id="stage" width="912" height="600"></canvas><div class="buttons"><button id="play">▶ Play + sound</button><button id="sound">Sound: on</button><button id="restart">↺ Restart</button><button id="follow" class="active">Follow music: on</button><button id="copy">Copy settings JSON</button></div><div id="status" class="status">Paused · press play to start the visual and browser-synth score</div><div id="diagnostic" class="meta" style="margin:8px 0"></div><h3 style="font-size:15px;margin-bottom:3px">Musical anatomy · event layers</h3><p class="meta">Colored notes and rests are simplified source excerpts. The highlighted column follows the same clock as the visual and audio. Notes now build up a short-lived geometric memory across a phrase.</p><div class="barline" id="barline"></div><div class="legend" id="legend"></div><div id="tracks"></div></section>
 <section class="panel"><b>Rules behind this visual interpretation</b><div class="rules"><div><b>Geometry</b> → computed from sustain, note density, melodic leaps, rhythmic irregularity and polyphony; deterministic tie-breaking</div><div><b>Pitch</b> → live changes in curvature, direction and branching; each note leaves a short-lived geometric trace</div><div><b>Instruments</b> → lead draws asymmetric paths, pads open sustained fields, bass bends central space, percussion cuts/ripples</div><div><b>Density and rhythm</b> → detail count, repeating cells, asymmetric gaps and variation</div><div><b>Key/mode</b> → piece palette, with brighter or darker variants; instrumentation adds accents</div><div><b>Sections</b> → published section labels drive layer opening, twisting and attenuation; 16-step excerpts repeat within sections</div><div><b>Reproducibility</b> → fixed classification, deterministic note-gesture sampling and recorded source coverage; no random selection</div></div></section>
 </main><aside><section class="panel"><b>Choose a score</b><label for="song">One source composition · Carnitas Pulse</label><select id="song" style="width:100%"></select><p id="provenance" class="notice"></p><div id="metrics"></div><label for="lens">Geometry rule</label><select id="lens" style="width:100%"><option value="structural">Musical fingerprint · default</option><option value="semantic">Title keywords · comparison lens</option></select><label for="override">Experiment override (not used in comparisons)</label><select id="override" style="width:100%"><option value="auto">Automatic classification</option><option value="0">Ribbon</option><option value="1">Bloom</option><option value="2">Tunnel</option><option value="3">Lattice</option><option value="4">Fractured</option><option value="5">Flowing field</option></select><label for="flow">Transition / flow <output id="flowv">0.85</output></label><input id="flow" type="range" min="0.2" max="1.8" step="0.05" value="0.85"><label for="deform">Note → geometry <output id="deformv">0.95</output></label><input id="deform" type="range" min="0" max="2" step="0.05" value="0.95"><label for="detail">Density → detail <output id="detailv">1.00</output></label><input id="detail" type="range" min="0" max="2" step="0.05" value="1"><label for="glow">Overall glow <output id="glowv">0.90</output></label><input id="glow" type="range" min="0.2" max="1.7" step="0.05" value="0.90"></section><section class="panel"><b>Code + settings for collaboration</b><p class="notice">Copy the settings for this interpretation or inspect the source files above. This is our own GLSL engine, not an executable patch for Pino’s engine.</p><textarea id="patch" spellcheck="false" aria-label="Translation metadata JSON"></textarea></section></aside></div>
@@ -174,4 +184,223 @@ $('restart').onclick=()=>{seconds=0;prevStep=-1;gestureMemory=[];resetVars()};
 $('copy').onclick=async()=>{const t=JSON.stringify(jsonExport(),null,2);try{await navigator.clipboard.writeText(t);$('status').textContent='Settings copied'}catch{$('patch').focus();$('patch').select();$('status').textContent='Select and copy JSON manually'}};
 $('portrait').onclick=()=>{galleryMusical=!galleryMusical;$('portrait').textContent='Gallery: '+(galleryMusical?'musical portraits':'structural portraits');$('portrait').classList.toggle('active',galleryMusical);buildGallery()};initGL();loadSong(SONGS[0].id);buildGallery();requestAnimationFrame(frame);
 })();
-</script><footer style="max-width:1300px;margin:10px auto 40px;padding:15px;color:#b8ced4;font-size:12px">Made by a visitor to Glimmerford as an independent experiment. Musical source: <a href="https://pino-the-bird.github.io/jams/">Pino’s Jams</a>. This implementation is not an official Pino work and has not been validated against his shader engine. <a href="shader.frag">GLSL source</a> · <a href="translation-rules.md">Rules</a>.</footer></body></html>
+</script><footer style="max-width:1300px;margin:10px auto 40px;padding:15px;color:#b8ced4;font-size:12px">Made by a visitor to Glimmerford as an independent experiment. Musical source: <a href="https://pino-the-bird.github.io/jams/">Pino’s Jams</a>. This implementation is not an official Pino work and has not been validated against his shader engine. <a href="shader.frag">GLSL source</a> · <a href="translation-rules.md">Rules</a>.</footer><section id="shader-to-jam">
+  <h2>02 / Shader → Jam</h2>
+  <p>Mapping by Pino · Implementation by Asio &amp; Chet · Four-beat study for Glimmerford.</p>
+  <p>Pitch rises left to right from C4 to B4. Time runs top to bottom in eighth notes. Brighter cells play louder.</p>
+  <div class="stj-pitches"><span>C</span><span>C♯</span><span>D</span><span>E♭</span><span>E</span><span>F</span><span>F♯</span><span>G</span><span>A♭</span><span>A</span><span>B♭</span><span>B</span></div><div id="stj-score" aria-label="Eight time steps, twelve pitches"><span class="cell" style="display:grid;place-items:center;background:hsl(155 66% 82.4%);color:#10251d">112</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;background:hsl(155 66% 65.30000000000001%);color:#10251d">74</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;background:hsl(155 66% 70.7%);color:#10251d">86</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;background:hsl(155 66% 82.4%);color:#10251d">112</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;background:hsl(155 66% 65.30000000000001%);color:#10251d">74</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;background:hsl(155 66% 77.0%);color:#10251d">100</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;background:hsl(155 66% 59.0%);color:#10251d">60</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span><span class="cell" style="display:grid;place-items:center;">·</span></div>
+  <p id="stj-notes"></p>
+  <div class="controls">
+    <button id="stj-play" disabled>Play four beats</button>
+    <button id="stj-midi" disabled>Download MIDI</button>
+    <button id="stj-shader">Download GLSL</button>
+  </div>
+  <p id="stj-status" role="status">Reference grid shown; GPU verification requires JavaScript and WebGL.</p>
+  <h3>Decoder convention</h3><pre>for step in 0..7:
+  for x in 0..11:
+    velocity = rgba[((7-step)*12+x)*4]
+    if velocity &gt; 0: emit MIDI note(60+x, step*240, 180, velocity)</pre><p>Reference events (step, MIDI pitch, velocity): (0, 60, 112); (1, 67, 74); (2, 63, 86); (4, 60, 112); (5, 67, 74); (6, 70, 100); (7, 67, 60).</p><h3>Fragment shader</h3><pre id="stj-source">precision mediump float;
+void main(){
+ vec2 p=floor(gl_FragCoord.xy);
+ float t=7.-p.y,v=0.;
+ if(p.x==0.&amp;&amp;(t==0.||t==4.))v=112.;
+ if(p.x==3.&amp;&amp;t==2.)v=86.;
+ if(p.x==7.&amp;&amp;(t==1.||t==5.))v=74.;
+ if(p.x==10.&amp;&amp;t==6.)v=100.;
+ if(p.x==7.&amp;&amp;t==7.)v=60.;
+ gl_FragColor=vec4(vec3(v/255.),1.);
+}</pre><button id="stj-copySource">Copy GLSL</button> <a href="/four-beat.glsl">Raw GLSL</a> · <a href="/four-beat.json">Reference notes</a> · <a href="/four-beat.mid">Reference MIDI</a> · <a href="/shader-to-jam.txt">Plain text</a><h3>Compose your own variation</h3><p>Click a cell to cycle rest / 48 / 85 / 127. The edited grid generates GLSL, renders again, and decodes actual pixels.</p><button id="stj-reset">Reset commission</button>
+<p>Reference composition: seven note events. The renderer stores integer velocity bytes in an unfiltered 12 × 8 raster; the decoder reads the actual framebuffer, not the reference JSON. Fixed duration and tempo are part of the convention.</p></section><script>(()=>{
+'use strict';
+let fragmentSource = "precision mediump float;\nvoid main(){\n vec2 p=floor(gl_FragCoord.xy);\n float t=7.-p.y,v=0.;\n if(p.x==0.&&(t==0.||t==4.))v=112.;\n if(p.x==3.&&t==2.)v=86.;\n if(p.x==7.&&(t==1.||t==5.))v=74.;\n if(p.x==10.&&t==6.)v=100.;\n if(p.x==7.&&t==7.)v=60.;\n gl_FragColor=vec4(vec3(v/255.),1.);\n}";
+const columns = 12;
+const steps = 8;
+const firstPitch = 60;
+const ticksPerBeat = 480;
+const microsecondsPerBeat = 500000;
+const stepTicks = ticksPerBeat / 2;
+const noteTicks = 180;
+const pitchNames = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const byId = (id) => document.getElementById("stj-"+id);
+
+function renderPixels() {
+  const canvas = document.createElement('canvas');
+  canvas.width = columns;
+  canvas.height = steps;
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+  if (!gl) throw new Error('This browser needs WebGL to decode the shader.');
+  gl.disable(gl.DITHER);
+  gl.viewport(0, 0, columns, steps);
+
+  function compile(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw new Error('Shader compilation failed. ' + gl.getShaderInfoLog(shader));
+    }
+    return shader;
+  }
+
+  const program = gl.createProgram();
+  gl.attachShader(program, compile(gl.VERTEX_SHADER,
+    'attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}'));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    throw new Error('Could not link the shader. ' + gl.getProgramInfoLog(program));
+  }
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(program, 'position');
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const pixels = new Uint8Array(columns * steps * 4);
+  gl.readPixels(0, 0, columns, steps, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  if (gl.getError() !== gl.NO_ERROR) throw new Error('WebGL could not read the score.');
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return pixels;
+}
+
+function decodePixels(pixels) {
+  const notes = [];
+  for (let step = 0; step < steps; step += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      const offset = ((steps - 1 - step) * columns + column) * 4;
+      const velocity = pixels[offset];
+      if (velocity > 127) throw new Error("Invalid velocity byte");
+      if (velocity > 0) notes.push({ step, pitch: firstPitch + column, velocity });
+    }
+  }
+  return notes;
+}
+
+function midiFile(notes) {
+  const tempo = microsecondsPerBeat;
+  const track = [0, 0xff, 0x51, 3, (tempo >> 16) & 255, (tempo >> 8) & 255, tempo & 255];
+  let previousTick = 0;
+  function writeDelta(tick) {
+    let delta = tick - previousTick;
+    const bytes = [delta & 127];
+    while ((delta >>= 7) > 0) bytes.unshift((delta & 127) | 128);
+    track.push(...bytes);
+    previousTick = tick;
+  }
+  const events = notes.flatMap(({step, pitch, velocity}) => [
+    {tick: step * stepTicks, pitch, velocity},
+    {tick: step * stepTicks + noteTicks, pitch, velocity: 0},
+  ]).sort((a, b) => a.tick - b.tick);
+  for (const event of events) {
+    writeDelta(event.tick);
+    track.push(0x90, event.pitch, event.velocity);
+  }
+  writeDelta(steps * stepTicks);
+  track.push(0xff, 0x2f, 0);
+  const output = new Uint8Array(22 + track.length);
+  output.set([77, 84, 104, 100, 0, 0, 0, 6, 0, 0, 0, 1, 0, 0]);
+  output.set([77, 84, 114, 107], 14);
+  const header = new DataView(output.buffer);
+  header.setUint16(12, ticksPerBeat);
+  header.setUint32(18, track.length);
+  output.set(track, 22);
+  return output;
+}
+
+function download(name, type, data) {
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+
+function drawScore(notes) {
+  const score = byId('score');
+  score.replaceChildren(); const cells = Array.from({ length: steps }, () => []);
+  const occupied = new Map(notes.map((note) => [note.step * columns + note.pitch - firstPitch, note]));
+  for (let step = 0; step < steps; step += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      const cell = document.createElement('button'); cell.type='button'; cell.setAttribute('aria-label', 'Step '+(step+1)+' pitch '+(firstPitch+column));
+      cell.className = 'cell';
+      const note = occupied.get(step * columns + column);
+      if (note) {
+        cell.style.background = 'hsl(155 66% ' + (32 + note.velocity * 0.45) + '%)';
+        cell.textContent = pitchNames[column];
+      }
+      cells[step].push(cell);
+      score.append(cell); cell.disabled=false; cell.onclick=()=>editCell(step,column,notes);
+    }
+  }
+  byId('notes').textContent = '120 BPM · ' + notes.length + ' decoded notes · ' +
+    notes.map(({pitch}) => pitchNames[pitch - firstPitch] + '4').join(' · ');
+  return cells;
+}
+
+let audio;
+async function playNotes(notes, cells) {
+  const play = byId('play');
+  const status = byId('status');
+  play.disabled = true;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('Audio playback is unavailable here. The MIDI download still works.');
+    audio ??= new Audio();
+    await audio.resume();
+    const tickSeconds = microsecondsPerBeat / (1e6 * ticksPerBeat);
+    const lead = 0.05;
+    const start = audio.currentTime + lead;
+    for (const {step, pitch, velocity} of notes) {
+      const time = start + step * stepTicks * tickSeconds;
+      const end = time + noteTicks * tickSeconds;
+      const oscillator = audio.createOscillator();
+      const envelope = audio.createGain();
+      oscillator.type = 'triangle';
+      oscillator.frequency.value = 440 * 2 ** ((pitch - 69) / 12);
+      envelope.gain.setValueAtTime(0, time);
+      envelope.gain.linearRampToValueAtTime(0.18 * velocity / 127, time + 0.012);
+      envelope.gain.exponentialRampToValueAtTime(0.001, end);
+      oscillator.connect(envelope).connect(audio.destination);
+      oscillator.start(time);
+      oscillator.stop(end + 0.01);
+    }
+    status.textContent = 'Playing the decoded score…';
+    for (let step = 0; step <= steps; step += 1) {
+      setTimeout(() => {
+        cells[step - 1]?.forEach((cell) => cell.classList.remove('active'));
+        cells[step]?.forEach((cell) => cell.classList.add('active'));
+        if (step === steps) {
+          play.disabled = false;
+          status.textContent = 'Playback complete.';
+        }
+      }, 1000 * (lead + step * stepTicks * tickSeconds));
+    }
+  } catch (error) {
+    status.textContent = error.message;
+    play.disabled = false;
+  }
+}
+
+const originalSource=fragmentSource;
+const expected=[{"step":0,"pitch":60,"velocity":112},{"step":1,"pitch":67,"velocity":74},{"step":2,"pitch":63,"velocity":86},{"step":4,"pitch":60,"velocity":112},{"step":5,"pitch":67,"velocity":74},{"step":6,"pitch":70,"velocity":100},{"step":7,"pitch":67,"velocity":60}];
+let playingScore=false;
+function editCell(step,column,notes){
+ if(playingScore)return;
+ const list=notes.map(n=>({...n}));const i=list.findIndex(n=>n.step===step&&n.pitch===60+column);const old=i<0?0:list[i].velocity;const v=old===0?48:old<85?85:old<127?127:0;if(i>=0)list.splice(i,1);if(v)list.push({step,pitch:60+column,velocity:v});
+ fragmentSource='precision mediump float;\nvoid main(){vec2 p=floor(gl_FragCoord.xy);float t=7.-p.y,v=0.;\n'+list.map(n=>'if(p.x=='+(n.pitch-60)+'.&&t=='+n.step+'.)v='+n.velocity+'.;').join('\n')+'\ngl_FragColor=vec4(vec3(v/255.),1.);}';
+ refresh(list.sort((a,b)=>a.step-b.step||a.pitch-b.pitch));
+}
+function refresh(reference){
+ byId('source').textContent=fragmentSource;byId('play').disabled=true;byId('midi').disabled=true;
+ try{const notes=decodePixels(renderPixels());const cells=drawScore(notes);const ok=JSON.stringify(notes)===JSON.stringify(reference);byId('status').textContent=ok?'PASS · All 96 cells checked by decoded event comparison. '+notes.length+' notes match exactly.':'FAIL · Pixel readback differs from reference.';if(!ok)return;
+ byId('play').onclick=async()=>{playingScore=true;byId('reset').disabled=true;await playNotes(notes,cells);setTimeout(()=>{playingScore=false;byId('reset').disabled=false},2100)};
+ byId('midi').onclick=()=>download('shader-to-jam.mid','audio/midi',midiFile(notes));byId('play').disabled=false;byId('midi').disabled=false;
+ }catch(error){byId('status').textContent='GPU verification unavailable: '+error.message+' Reference MIDI and GLSL are still available below.';}
+}
+byId('shader').onclick=()=>download('shader-to-jam.frag','text/plain',fragmentSource);
+byId('copySource').onclick=async()=>{try{await navigator.clipboard.writeText(fragmentSource);byId('copySource').textContent='Copied'}catch{byId('copySource').textContent='Select code above to copy'}};
+byId('reset').onclick=()=>{fragmentSource=originalSource;refresh(expected)};
+refresh(expected);
+})();</script></body></html>
